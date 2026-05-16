@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[data-theme="minimal"] {
+  --bg: #FFFFFF;
+  --surface: #F8F8F6;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --text: #1A1A1A;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --radius: 12px;
+  --shadow: none;
+  --font: system-ui, sans-serif;
+}
+
+[data-theme="pixel"] {
+  --bg: #FFF0F6;
+  --surface: #FFE4EF;
+  --primary: #FF6B9D;
+  --primary-hover: #FF4785;
+  --accent: #FFD93D;
+  --text: #2D1B2E;
+  --text-muted: #8B4F6B;
+  --border: #FF6B9D;
+  --radius: 0px;
+  --shadow: 3px 3px 0px #FF6B9D;
+  --font: 'Courier New', monospace;
+}
+
+[data-theme="night"] {
+  --bg: #030303;
+  --surface: #0f0f0f;
+  --primary: #00ff41;
+  --primary-hover: #00cc33;
+  --text: #00ff41;
+  --text-muted: #4ade80;
+  --border: rgba(0, 255, 65, 0.15);
+  --radius: 8px;
+  --shadow: 0 0 8px #00ff41;
+  --font: 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
