@@ -216,6 +216,7 @@ ${textInput}
             }}
           >
             {imagePreview ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img src={imagePreview} alt="preview" style={{ maxWidth: '100%', maxHeight: '300px', borderRadius: 'var(--radius)' }} />
             ) : (
               <p style={{ color: 'var(--text-muted)' }}>点击上传截图</p>

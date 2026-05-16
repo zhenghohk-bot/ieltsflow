@@ -22,11 +22,6 @@ interface StudyPlan {
   is_completed: boolean
 }
 
-interface DailyLog {
-  log_date: string
-  score: number | null
-}
-
 type TimerState = 'idle' | 'running' | 'paused' | 'done'
 
 // ── Helpers ──────────────────────────────────────────────────
@@ -53,7 +48,6 @@ function subjectCategory(subject: string): 'listening' | 'reading' | 'writing' |
   return 'other'
 }
 
-const TEACHER_NAMES: Record<string, string> = { minimal: 'Alex', pixel: '小雅', night: 'Shadow' }
 
 // ── CSS animations (injected once) ──────────────────────────
 const ANIMATIONS = `
@@ -235,7 +229,7 @@ function TaskCard({
             )}
             {isNightDone && (
               <p style={{ color: '#4ade80', fontSize: '0.72rem', fontFamily: 'Courier New, monospace', marginTop: '4px' }}>
-                // [COMPLETE] [XP +200]
+                {'// [COMPLETE] [XP +200]'}
               </p>
             )}
           </div>

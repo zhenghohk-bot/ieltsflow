@@ -1,8 +1,9 @@
 'use client'
 
+import { Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 
-export default function AuthSuccessPage() {
+function AuthSuccessContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const next = searchParams.get('next') ?? 'onboarding'
@@ -61,5 +62,13 @@ export default function AuthSuccessPage() {
         </button>
       </div>
     </div>
+  )
+}
+
+export default function AuthSuccessPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg)' }} />}>
+      <AuthSuccessContent />
+    </Suspense>
   )
 }

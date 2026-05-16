@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { useTheme } from 'next-themes'
@@ -34,7 +34,7 @@ const EXPERIENCE_OPTIONS = [
   { value: 'advanced', label: '进阶（7分以上）' },
 ]
 
-export default function SettingsPage() {
+function SettingsContent() {
   useThemeSync()
   const { theme = 'minimal', setTheme } = useTheme()
   const supabase = createClient()
@@ -306,5 +306,13 @@ export default function SettingsPage() {
         </section>
       )}
     </div>
+  )
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: '2rem', color: 'var(--text-muted)' }}>加载中...</div>}>
+      <SettingsContent />
+    </Suspense>
   )
 }
